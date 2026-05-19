@@ -1,65 +1,145 @@
-import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <main className="flex-1">
+      <section className="px-6 pt-16 pb-12 max-w-3xl mx-auto sm:pt-24">
+        <p className="text-xs tracking-[0.2em] text-[var(--muted)] mb-6">
+          WORK DNA — 自分の使い道がわかる、働き方診断
+        </p>
+        <h1 className="text-3xl sm:text-5xl font-bold leading-tight tracking-tight text-[var(--brand)]">
+          転職する前に。
+          <br />
+          副業を始める前に。
+          <br />
+          起業アイデアを探す前に。
+          <br />
+          <span className="text-[var(--accent)]">
+            まず、自分の使い道を知る。
+          </span>
+        </h1>
+        <p className="mt-8 text-base sm:text-lg leading-relaxed text-[var(--muted)]">
+          Work
+          DNAは、あなたの性格・経験・得意なこと・苦手な環境から、
+          <br className="hidden sm:block" />
+          会社員・副業・独立の3つの選択肢を整理する働き方診断サービスです。
+        </p>
+
+        <div className="mt-10 flex flex-col sm:flex-row gap-3">
+          <Link
+            href="/diagnosis"
+            className="inline-flex items-center justify-center rounded-full bg-[var(--brand)] text-[var(--brand-foreground)] px-8 py-4 text-base font-medium shadow-sm transition active:scale-[0.98] hover:opacity-90"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
+            診断を始める（35問・約7分）
+          </Link>
           <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#about"
+            className="inline-flex items-center justify-center rounded-full border border-[var(--border)] bg-white px-8 py-4 text-base font-medium text-[var(--brand)] transition active:scale-[0.98] hover:bg-gray-50"
           >
-            Documentation
+            まず説明を読む
           </a>
         </div>
-      </main>
-    </div>
+
+        <p className="mt-4 text-xs text-[var(--muted)]">
+          登録不要 / 回答はこの端末にだけ保存されます
+        </p>
+      </section>
+
+      <section id="about" className="px-6 py-12 max-w-3xl mx-auto">
+        <h2 className="text-xl sm:text-2xl font-bold mb-6">
+          こんな人のためのサービスです
+        </h2>
+        <ul className="space-y-3">
+          {[
+            "今の仕事をこのまま続けていいのか、ずっとモヤモヤしている",
+            "副業を始めたい気持ちはあるが、何から手をつけていいか分からない",
+            "「独立」という言葉に惹かれるが、自分に向いているのか自信がない",
+            "MBTIや適職診断はやったが、実際の行動につながらなかった",
+          ].map((t) => (
+            <li
+              key={t}
+              className="flex gap-3 items-start bg-white rounded-2xl border border-[var(--border)] p-4"
+            >
+              <span className="mt-1 inline-block w-1.5 h-1.5 rounded-full bg-[var(--accent)] shrink-0" />
+              <span className="text-sm sm:text-base leading-relaxed text-[var(--foreground)]">
+                {t}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="px-6 py-12 max-w-3xl mx-auto">
+        <h2 className="text-xl sm:text-2xl font-bold mb-6">
+          Work DNA が出すもの
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {[
+            {
+              title: "会社員として",
+              body: "今の働き方の中で、自分の強みをどう活かすか。",
+            },
+            {
+              title: "副業として",
+              body: "小さく始めるなら、どんな副業が現実的か。",
+            },
+            {
+              title: "独立するなら",
+              body: "もし独立を考えるなら、どんな方向が向いているか。",
+            },
+          ].map((b) => (
+            <div
+              key={b.title}
+              className="bg-white rounded-2xl border border-[var(--border)] p-5"
+            >
+              <p className="text-sm font-semibold text-[var(--accent)]">
+                {b.title}
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--foreground)]">
+                {b.body}
+              </p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-6 text-xs text-[var(--muted)] leading-relaxed">
+          ※
+          性格診断やMBTIとは異なり、「会社員・副業・独立」の3方向で、現実的に動ける形に整理することを目的にしています。
+        </p>
+      </section>
+
+      <section className="px-6 py-12 max-w-3xl mx-auto">
+        <h2 className="text-xl sm:text-2xl font-bold mb-6">診断の流れ</h2>
+        <ol className="space-y-3">
+          {[
+            "35問の質問に答える（5段階評価＋自由記述3問）",
+            "9つのタイプから、あなたのメイン／サブを判定",
+            "向いている仕事・向いていない環境・30日アクションプランまで提示",
+          ].map((t, i) => (
+            <li
+              key={t}
+              className="flex gap-3 items-start bg-white rounded-2xl border border-[var(--border)] p-4"
+            >
+              <span className="flex-none w-7 h-7 rounded-full bg-[var(--brand)] text-[var(--brand-foreground)] text-xs font-bold flex items-center justify-center">
+                {i + 1}
+              </span>
+              <span className="text-sm sm:text-base leading-relaxed">{t}</span>
+            </li>
+          ))}
+        </ol>
+
+        <div className="mt-10 flex justify-center">
+          <Link
+            href="/diagnosis"
+            className="inline-flex items-center justify-center rounded-full bg-[var(--brand)] text-[var(--brand-foreground)] px-8 py-4 text-base font-medium shadow-sm transition active:scale-[0.98] hover:opacity-90"
+          >
+            診断を始める
+          </Link>
+        </div>
+      </section>
+
+      <footer className="px-6 py-10 text-center text-xs text-[var(--muted)]">
+        © {new Date().getFullYear()} Work DNA
+      </footer>
+    </main>
   );
 }
