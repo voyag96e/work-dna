@@ -1,14 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fafafa;
-  --foreground: #111827;
-  --muted: #6b7280;
-  --card: #ffffff;
-  --border: #e5e7eb;
-  --brand: #0f172a;
+  /* zinc + blue-600 のトーン。
+     Notion / Linear / Vercel 寄りの落ち着いた配色で、
+     診断メーカーや情報商材LPっぽい派手さを意図的に避ける。 */
+  --background: #fafafa;       /* zinc-50  : 紙よりほんの少しだけ温度低め */
+  --foreground: #18181b;       /* zinc-900 : 真っ黒は避けて目に優しく */
+  --muted: #71717a;            /* zinc-500 : 説明文・注釈用 */
+  --card: #ffffff;             /* カード背景は純白で背景から浮かせる */
+  --border: #e4e4e7;           /* zinc-200 : 薄い境界線 */
+  --brand: #18181b;            /* foreground と統一。プライマリボタンや見出し用 */
   --brand-foreground: #ffffff;
-  --accent: #2563eb;
+  --accent: #2563eb;           /* blue-600 : 唯一のアクセントカラー、控えめに使う */
 }
 
 @theme inline {
@@ -38,4 +41,8 @@ body {
 
 * {
   -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgba(37, 99, 235, 0.15); /* blue-600 を15%透過 */
 }

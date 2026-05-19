@@ -1,128 +1,137 @@
 import Link from "next/link";
 
+const FEATURES: { title: string; body: string }[] = [
+  {
+    title: "性格を文章で言語化する",
+    body: "あなたの性格・思考の癖・働き方の癖を、タイプ名ではなく3〜5段落の文章で出します。",
+  },
+  {
+    title: "世の中の仕事を9つの役割で整理",
+    body: "「人に売る」「支える」「作る」「仕組みを整える」「数字から判断する」など9つの役割で、自分との相性が高いカテゴリを見ます。",
+  },
+  {
+    title: "自然な仕事と、意外と合う仕事",
+    body: "あなたに近い職種だけでなく、「気づいていなかったけれど性格的に合いそうな仕事」も提示します。",
+  },
+  {
+    title: "多様な働き方の選択肢",
+    body: "会社員・副業だけでなく、フリーランス、スタートアップ、専門職、自分の商品作りまで含めて整理します。",
+  },
+];
+
+const AUDIENCE: string[] = [
+  "今の仕事をこのまま続けていいのか、ずっとモヤモヤしている",
+  "副業や独立に興味はあるが、自分に合う方向が分からない",
+  "MBTIや適職診断はやったが、実際の行動につながらなかった",
+  "自分の性格や強みを、自分の言葉でうまく説明できない",
+  "世の中にどんな仕事があるか、そもそも知らないだけかもしれない",
+];
+
+const FLOW: string[] = [
+  "35問の質問に答える（5段階評価 + 自由記述3問・約7分）",
+  "あなたの性格と仕事の地図が出る（タイプ名ではなく、文章とカテゴリで）",
+  "気になった仕事や働き方を、検索キーワードから次に調べてみる",
+];
+
 export default function Home() {
   return (
     <main className="flex-1">
-      <section className="px-6 pt-16 pb-12 max-w-3xl mx-auto sm:pt-24">
-        <p className="text-xs tracking-[0.2em] text-[var(--muted)] mb-6">
-          WORK DNA — 自分の使い道がわかる、働き方診断
+      {/* Hero */}
+      <section className="px-5 sm:px-6 pt-16 sm:pt-24 pb-10 max-w-2xl mx-auto">
+        <p className="text-[11px] tracking-[0.24em] text-[var(--muted)] uppercase mb-5">
+          Work DNA
         </p>
-        <h1 className="text-3xl sm:text-5xl font-bold leading-tight tracking-tight text-[var(--brand)]">
-          転職する前に。
+        <h1 className="text-[30px] sm:text-[44px] font-semibold leading-[1.18] tracking-tight text-[var(--foreground)]">
+          性格を言葉にする。
           <br />
-          副業を始める前に。
-          <br />
-          起業アイデアを探す前に。
-          <br />
-          <span className="text-[var(--accent)]">
-            まず、自分の使い道を知る。
-          </span>
+          仕事を地図で見る。
         </h1>
-        <p className="mt-8 text-base sm:text-lg leading-relaxed text-[var(--muted)]">
-          Work
-          DNAは、あなたの性格・経験・得意なこと・苦手な環境から、
-          <br className="hidden sm:block" />
-          会社員・副業・独立の3つの選択肢を整理する働き方診断サービスです。
+        <p className="mt-6 text-[14px] sm:text-[15.5px] leading-[1.9] text-[var(--muted)]">
+          Work DNA は、あなたの性格・思考の癖・働き方の癖を文章にして、世の中の仕事と働き方を9つの役割で整理するためのサービスです。タイプを当てる診断ではありません。
         </p>
 
-        <div className="mt-10 flex flex-col sm:flex-row gap-3">
+        <div className="mt-9 flex flex-col sm:flex-row gap-3">
           <Link
             href="/diagnosis"
-            className="inline-flex items-center justify-center rounded-full bg-[var(--brand)] text-[var(--brand-foreground)] px-8 py-4 text-base font-medium shadow-sm transition active:scale-[0.98] hover:opacity-90"
+            className="inline-flex items-center justify-center rounded-lg bg-[var(--brand)] text-[var(--brand-foreground)] px-6 py-3 text-[14px] font-medium transition active:scale-[0.98] hover:opacity-90"
           >
             診断を始める（35問・約7分）
           </Link>
           <a
             href="#about"
-            className="inline-flex items-center justify-center rounded-full border border-[var(--border)] bg-white px-8 py-4 text-base font-medium text-[var(--brand)] transition active:scale-[0.98] hover:bg-gray-50"
+            className="inline-flex items-center justify-center rounded-lg border border-[var(--border)] bg-white px-6 py-3 text-[14px] font-medium text-[var(--foreground)] transition active:scale-[0.98] hover:bg-zinc-50"
           >
-            まず説明を読む
+            このサービスについて
           </a>
         </div>
 
-        <p className="mt-4 text-xs text-[var(--muted)]">
+        <p className="mt-5 text-[11.5px] text-[var(--muted)]">
           登録不要 / 回答はこの端末にだけ保存されます
         </p>
       </section>
 
-      <section id="about" className="px-6 py-12 max-w-3xl mx-auto">
-        <h2 className="text-xl sm:text-2xl font-bold mb-6">
+      {/* What it does */}
+      <section
+        id="about"
+        className="px-5 sm:px-6 mt-10 sm:mt-16 max-w-2xl mx-auto"
+      >
+        <p className="text-[10.5px] sm:text-[11px] tracking-[0.22em] text-[var(--muted)] uppercase mb-3">
+          01 — What it does
+        </p>
+        <h2 className="text-[20px] sm:text-[24px] font-semibold tracking-tight leading-tight text-[var(--foreground)]">
+          Work DNA がやること
+        </h2>
+        <p className="mt-2.5 text-[13px] sm:text-[14px] leading-[1.8] text-[var(--muted)]">
+          タイプ名で終わらせず、自分の性格と仕事の選択肢を「読める文章」と「9つの役割の地図」の2つで整理します。
+        </p>
+        <div className="mt-6 space-y-2.5">
+          {FEATURES.map((f) => (
+            <FeatureCard key={f.title} title={f.title} body={f.body} />
+          ))}
+        </div>
+      </section>
+
+      {/* Who it's for */}
+      <section className="px-5 sm:px-6 mt-12 sm:mt-16 max-w-2xl mx-auto">
+        <p className="text-[10.5px] sm:text-[11px] tracking-[0.22em] text-[var(--muted)] uppercase mb-3">
+          02 — Who it&apos;s for
+        </p>
+        <h2 className="text-[20px] sm:text-[24px] font-semibold tracking-tight leading-tight text-[var(--foreground)]">
           こんな人のためのサービスです
         </h2>
-        <ul className="space-y-3">
-          {[
-            "今の仕事をこのまま続けていいのか、ずっとモヤモヤしている",
-            "副業を始めたい気持ちはあるが、何から手をつけていいか分からない",
-            "「独立」という言葉に惹かれるが、自分に向いているのか自信がない",
-            "MBTIや適職診断はやったが、実際の行動につながらなかった",
-          ].map((t) => (
+        <ul className="mt-5 sm:mt-6 space-y-2.5">
+          {AUDIENCE.map((t) => (
             <li
               key={t}
-              className="flex gap-3 items-start bg-white rounded-2xl border border-[var(--border)] p-4"
+              className="flex gap-3 items-start text-[14px] sm:text-[15px] leading-[1.85] text-[var(--foreground)]"
             >
-              <span className="mt-1 inline-block w-1.5 h-1.5 rounded-full bg-[var(--accent)] shrink-0" />
-              <span className="text-sm sm:text-base leading-relaxed text-[var(--foreground)]">
-                {t}
-              </span>
+              <span className="mt-[10px] flex-none w-1.5 h-1.5 rounded-full bg-zinc-400" />
+              <span>{t}</span>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="px-6 py-12 max-w-3xl mx-auto">
-        <h2 className="text-xl sm:text-2xl font-bold mb-6">
-          Work DNA が出すもの
-        </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          {[
-            {
-              title: "会社員として",
-              body: "今の働き方の中で、自分の強みをどう活かすか。",
-            },
-            {
-              title: "副業として",
-              body: "小さく始めるなら、どんな副業が現実的か。",
-            },
-            {
-              title: "独立するなら",
-              body: "もし独立を考えるなら、どんな方向が向いているか。",
-            },
-          ].map((b) => (
-            <div
-              key={b.title}
-              className="bg-white rounded-2xl border border-[var(--border)] p-5"
-            >
-              <p className="text-sm font-semibold text-[var(--accent)]">
-                {b.title}
-              </p>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--foreground)]">
-                {b.body}
-              </p>
-            </div>
-          ))}
-        </div>
-        <p className="mt-6 text-xs text-[var(--muted)] leading-relaxed">
-          ※
-          性格診断やMBTIとは異なり、「会社員・副業・独立」の3方向で、現実的に動ける形に整理することを目的にしています。
+      {/* How it works */}
+      <section className="px-5 sm:px-6 mt-12 sm:mt-16 max-w-2xl mx-auto">
+        <p className="text-[10.5px] sm:text-[11px] tracking-[0.22em] text-[var(--muted)] uppercase mb-3">
+          03 — How it works
         </p>
-      </section>
-
-      <section className="px-6 py-12 max-w-3xl mx-auto">
-        <h2 className="text-xl sm:text-2xl font-bold mb-6">診断の流れ</h2>
-        <ol className="space-y-3">
-          {[
-            "35問の質問に答える（5段階評価＋自由記述3問）",
-            "9つのタイプから、あなたのメイン／サブを判定",
-            "向いている仕事・向いていない環境・30日アクションプランまで提示",
-          ].map((t, i) => (
+        <h2 className="text-[20px] sm:text-[24px] font-semibold tracking-tight leading-tight text-[var(--foreground)]">
+          診断の流れ
+        </h2>
+        <ol className="mt-5 sm:mt-6 space-y-2.5">
+          {FLOW.map((t, i) => (
             <li
               key={t}
-              className="flex gap-3 items-start bg-white rounded-2xl border border-[var(--border)] p-4"
+              className="flex gap-3 items-start rounded-xl border border-[var(--border)] bg-white px-4 sm:px-5 py-3.5"
             >
-              <span className="flex-none w-7 h-7 rounded-full bg-[var(--brand)] text-[var(--brand-foreground)] text-xs font-bold flex items-center justify-center">
+              <span className="flex-none w-6 h-6 rounded-full bg-[var(--foreground)] text-white text-[11px] font-semibold flex items-center justify-center">
                 {i + 1}
               </span>
-              <span className="text-sm sm:text-base leading-relaxed">{t}</span>
+              <span className="text-[14px] sm:text-[15px] leading-[1.75] text-[var(--foreground)]">
+                {t}
+              </span>
             </li>
           ))}
         </ol>
@@ -130,16 +139,32 @@ export default function Home() {
         <div className="mt-10 flex justify-center">
           <Link
             href="/diagnosis"
-            className="inline-flex items-center justify-center rounded-full bg-[var(--brand)] text-[var(--brand-foreground)] px-8 py-4 text-base font-medium shadow-sm transition active:scale-[0.98] hover:opacity-90"
+            className="inline-flex items-center justify-center rounded-lg bg-[var(--brand)] text-[var(--brand-foreground)] px-6 py-3 text-[14px] font-medium transition active:scale-[0.98] hover:opacity-90"
           >
-            診断を始める
+            診断を始める（35問・約7分）
           </Link>
         </div>
+        <p className="mt-4 text-[11.5px] leading-[1.7] text-center text-[var(--muted)]">
+          結果は占いや断定ではなく、自分の頭の中を地図にするためのたたき台です。
+        </p>
       </section>
 
-      <footer className="px-6 py-10 text-center text-xs text-[var(--muted)]">
+      <footer className="px-5 sm:px-6 mt-16 py-10 text-center text-[11.5px] text-[var(--muted)]">
         © {new Date().getFullYear()} Work DNA
       </footer>
     </main>
+  );
+}
+
+function FeatureCard({ title, body }: { title: string; body: string }) {
+  return (
+    <div className="rounded-xl border border-[var(--border)] bg-white p-4 sm:p-5">
+      <h3 className="text-[14.5px] sm:text-[15.5px] font-medium text-[var(--foreground)]">
+        {title}
+      </h3>
+      <p className="mt-1.5 text-[13px] sm:text-[13.5px] leading-[1.8] text-[var(--muted)]">
+        {body}
+      </p>
+    </div>
   );
 }
